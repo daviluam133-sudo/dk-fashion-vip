@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+  <html lang="pt-BR">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DK Fashion — Lista VIP</title>
+<meta name="description" content="Entre na lista VIP da DK Fashion e garanta acesso antecipado, peças exclusivas e descontos antes do lançamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#0d0d0d;
+    --paper:#f6f3ee;
+          --paper-dim:#e9e3d8;
+          --champagne:#b99468;
+          --champagne-soft:#d9c79e;
+          --line:rgba(246,243,238,0.18);
+    --line-dark:rgba(13,13,13,0.14);
+}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+        margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+}
+  ::selection{background:var(--champagne);color:var(--ink);}
+
+  a{color:inherit;}
+
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    font-size:11px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--champagne-soft);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+        min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:32px 24px 48px;
+    position:relative;
+    overflow:hidden;
+    background:
+          radial-gradient(120% 70% at 50% -10%, rgba(185,148,104,0.16), transparent 60%),
+                  var(--ink);
+}
+  .hero::after{
+        content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:.25;
+    mask-image:radial-gradient(circle at 50% 30%, black, transparent 75%);
+}
+  .topbar{
+        display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+  .wordmark{
+        font-family:'Cormorant Garamond', serif;
+    font-size:20px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+}
+  .hero-main{
+        position:relative;
+    z-index:2;
+    margin:auto 0;
+    text-align:center;
+    padding:48px 0;
+}
+  .hero-kicker{margin-bottom:22px;}
+      h1.hero-title{
+        font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(2.6rem, 9vw, 5.4rem);
+    line-height:1.04;
+    margin:0 0 22px;
+    letter-spacing:.01em;
+}
+  h1.hero-title em{
+        font-style:normal;
+    font-weight:600;
+    color:var(--champagne-soft);
+}
+  .hero-sub{
+        max-width:480px;
+    margin:0 auto;
+    font-size:16px;
+    line-height:1.7;
+    color:rgba(246,243,238,0.72);
+}
+  .hero-cta{
+        margin-top:36px;
+}
+  .btn{
+        display:inline-flex;
+    align-items:center;
+          gap:10px;
+    padding:15px 30px;
+        background:var(--champagne-soft);
+    color:var(--ink);
+        border:none;
+    border-radius:999px;
+    font-family:'Jost', sans-serif;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+        text-decoration:none;
+    cursor:pointer;
+    transition:transform .25s ease, background .25s ease;
+}
+  .btn:hover{background:var(--paper); transform:translateY(-2px);}
+      .btn-arrow{transition:transform .25s ease;}
+  .btn:hover .btn-arrow{transform:translateX(4px);}
+
+  /* ---------- COUNTDOWN ---------- */
+        .countdown-wrap{
+        position:relative;
+    z-index:2;
+}
+        .countdown{
+          display:flex;
+          justify-content:center;
+    gap:clamp(14px, 4vw, 36px);
+        flex-wrap:wrap;
+          }
+  .cd-unit{
+    text-align:center;
+    min-width:64px;
+      }
+        .cd-num{
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(2rem, 6vw, 3.2rem);
+    font-weight:600;
+          color:var(--paper);
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+}
+  .cd-label{
+        margin-top:8px;
+    font-size:10px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:rgba(246,243,238,0.5);
+}
+  .cd-sep{
+        font-family:'Cormorant Garamond', serif;
+    font-size:clamp(2rem, 6vw, 3.2rem);
+          color:rgba(246,243,238,0.25);
+    align-self:flex-start;
+    margin-top:-2px;
+}
+  .launch-date{
+        text-align:center;
+    margin-top:18px;
+    font-size:12px;
+    letter-spacing:.1em;
+    color:rgba(246,243,238,0.45);
+}
+
+  /* ---------- STORY STRIP ---------- */
+  .story{
+        background:var(--paper);
+    color:var(--ink);
+    padding:88px 24px;
+}
+  .story-inner{
+        max-width:640px;
+    margin:0 auto;
+    text-align:center;
+}
+  .story .eyebrow{color:#8a6f44;}
+  .story h2{
+        font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:clamp(1.7rem, 4.2vw, 2.5rem);
+    line-height:1.32;
+    margin:18px 0 0;
+}
+  .story h2 .accent{font-style:italic; color:#8a6f44;}
+
+  .perks{
+        max-width:760px;
+    margin:56px auto 0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line-dark);
+    border:1px solid var(--line-dark);
+}
+  .perk{
+        background:var(--paper);
+    padding:30px 18px;
+    text-align:center;
+}
+  .perk-mark{
+        font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:28px;
+    color:#8a6f44;
+    margin-bottom:10px;
+    display:block;
+}
+  .perk-label{
+        font-size:13px;
+    letter-spacing:.04em;
+    line-height:1.5;
+}
+
+  /* ---------- FORM ---------- */
+  .signup{
+        background:var(--ink);
+    padding:96px 24px 110px;
+    position:relative;
+}
+  .signup-inner{
+        max-width:520px;
+    margin:0 auto;
+}
+  .signup-head{
+        text-align:center;
+    margin-bottom:44px;
+}
+  .signup-head h2{
+        font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(1.9rem, 5vw, 2.6rem);
+    margin:14px 0 0;
+}
+
+  form{display:flex; flex-direction:column; gap:22px;}
+  .field label{
+        display:block;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:rgba(246,243,238,0.55);
+    margin-bottom:10px;
+  }
+  .field input[type="text"],
+  .field input[type="tel"]{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line);
+    color:var(--paper);
+    font-family:'Jost', sans-serif;
+    font-size:17px;
+    font-weight:300;
+    padding:10px 2px;
+    outline:none;
+    transition:border-color .2s ease;
+  }
+  .field input::placeholder{color:rgba(246,243,238,0.28);}
+  .field input:focus{border-color:var(--champagne-soft);}
+
+  .pill-group{display:flex; flex-wrap:wrap; gap:10px;}
+  .pill{
+        position:relative;
+}
+  .pill input{position:absolute; opacity:0; width:1px; height:1px;}
+  .pill span{
+        display:inline-block;
+    padding:10px 18px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    font-size:13px;
+    letter-spacing:.03em;
+    color:rgba(246,243,238,0.75);
+    cursor:pointer;
+    transition:all .2s ease;
+    user-select:none;
+  }
+  .pill input:checked + span{
+        background:var(--champagne-soft);
+    border-color:var(--champagne-soft);
+    color:var(--ink);
+}
+  .pill input:focus-visible + span{outline:2px solid var(--champagne-soft); outline-offset:2px;}
+
+  .consent{
+        display:flex;
+    align-items:flex-start;
+    gap:12px;
+    cursor:pointer;
+  }
+  .consent input{
+        margin-top:3px;
+    width:16px;
+    height:16px;
+    accent-color:var(--champagne-soft);
+    flex-shrink:0;
+}
+  .consent span{
+        font-size:13px;
+    line-height:1.6;
+    color:rgba(246,243,238,0.62);
+}
+
+  .submit-row{margin-top:8px;}
+      .submit-btn{
+        width:100%;
+    justify-content:center;
+    padding:17px 30px;
+}
+  .submit-btn[disabled]{opacity:.55; cursor:wait;}
+
+  .field-error{
+        font-size:12px;
+    color:#e3a37c;
+        margin-top:6px;
+    display:none;
+}
+  .field.has-error input{border-color:#e3a37c;}
+      .field.has-error .field-error{display:block;}
+
+      .form-note{
+        text-align:center;
+    margin-top:22px;
+    font-size:11px;
+    letter-spacing:.04em;
+    color:rgba(246,243,238,0.35);
+}
+
+  /* ---------- SUCCESS STATE ---------- */
+  .success{
+        display:none;
+    text-align:center;
+}
+  .success.is-visible{display:block;}
+  .signup-inner.is-success form,
+      .signup-inner.is-success .signup-head{display:none;}
+  .success-mark{
+        font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:48px;
+    color:var(--champagne-soft);
+    display:block;
+    margin-bottom:18px;
+}
+  .success h3{
+        font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:clamp(1.7rem, 4.6vw, 2.3rem);
+    margin:0 0 14px;
+}
+  .success p{
+        color:rgba(246,243,238,0.65);
+    line-height:1.7;
+    font-size:15px;
+    max-width:380px;
+    margin:0 auto 30px;
+  }
+  .wa-btn{
+        background:#25D366;
+}
+  .wa-btn:hover{background:#1ebc59;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+        background:var(--ink);
+    border-top:1px solid var(--line);
+    padding:26px 24px;
+    text-align:center;
+}
+  footer p{
+        margin:0;
+    font-size:11px;
+    letter-spacing:.08em;
+    color:rgba(246,243,238,0.35);
+  }
+
+  @media (max-width:520px){
+    .perks{grid-template-columns:1fr;}
+    .perk{border-bottom:1px solid var(--line-dark);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+      }
+</style>
+      </head>
+      <body>
+
+      <section class="hero">
+        <div class="topbar">
+          <div class="wordmark">DK Fashion</div>
+          <div class="eyebrow">Lista VIP</div>
+        </div>
+
+        <div class="hero-main">
+          <div class="hero-kicker eyebrow">Uma nova fase começa agora</div>
+          <h1 class="hero-title">Antes de existir<br>pra todo mundo,<br><em>existe pra você.</em></h1>
+    <p class="hero-sub">Entre na lista VIP da DK Fashion e garanta acesso antecipado, peças exclusivas e descontos antes do lançamento oficial.</p>
+    <div class="hero-cta">
+      <a href="#vip" class="btn">Garantir minha vaga <span class="btn-arrow">→</span></a>
+          </div>
+        </div>
+
+        <div class="countdown-wrap">
+          <div class="countdown" id="countdown">
+            <div class="cd-unit"><div class="cd-num" id="cd-days">00</div><div class="cd-label">Dias</div></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Horas</div></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit"><div class="cd-num" id="cd-min">00</div><div class="cd-label">Min</div></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit"><div class="cd-num" id="cd-sec">00</div><div class="cd-label">Seg</div></div>
+          </div>
+          <div class="launch-date">Lançamento oficial · 17 de julho</div>
+        </div>
+      </section>
+
+      <section class="story">
+        <div class="story-inner">
+          <div class="eyebrow">Por que entrar agora</div>
+          <h2>Vagas limitadas para quem quer <span class="accent">ver primeiro, escolher primeiro</span> e vestir primeiro.</h2>
+
+    <div class="perks">
+      <div class="perk">
+        <span class="perk-mark">I</span>
+        <div class="perk-label">Acesso antecipado às peças, antes do lançamento público</div>
+      </div>
+      <div class="perk">
+        <span class="perk-mark">II</span>
+        <div class="perk-label">Descontos exclusivos só para quem está na lista</div>
+      </div>
+            <div class="perk">
+        <span class="perk-mark">III</span>
+        <div class="perk-label">Grupo fechado no WhatsApp com novidades em primeira mão</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="vip">
+  <div class="signup-inner" id="signupInner">
+          <div class="signup-head">
+            <div class="eyebrow">Entre na lista</div>
+      <h2>Garanta seu lugar</h2>
+    </div>
+
+          <form id="vipForm" novalidate>
+            <div class="field" id="field-nome">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name" required>
+              <div class="field-error">Preencha seu nome.</div>
+      </div>
+
+      <div class="field" id="field-whats">
+        <label for="whats">WhatsApp (com DDD)</label>
+        <input type="tel" id="whats" name="whats" placeholder="(31) 90000-0000" autocomplete="tel" required>
+              <div class="field-error">Preencha um WhatsApp válido.</div>
+      </div>
+
+      <div class="field" id="field-idade">
+              <label>Faixa etária</label>
+        <div class="pill-group" id="idadeGroup">
+          <label class="pill"><input type="radio" name="idade" value="18-24" required><span>18–24</span></label>
+                <label class="pill"><input type="radio" name="idade" value="25-34"><span>25–34</span></label>
+                <label class="pill"><input type="radio" name="idade" value="35-44"><span>35–44</span></label>
+                <label class="pill"><input type="radio" name="idade" value="45+"><span>45+</span></label>
+              </div>
+              <div class="field-error">Escolha sua faixa etária.</div>
+      </div>
+
+      <div class="field" id="field-interesse">
+              <label>O que mais te interessa? <span style="opacity:.5">(pode marcar mais de uma)</span></label>
+        <div class="pill-group">
+          <label class="pill"><input type="checkbox" name="interesse" value="Vestidos"><span>Vestidos</span></label>
+                <label class="pill"><input type="checkbox" name="interesse" value="Blusas e tops"><span>Blusas e tops</span></label>
+          <label class="pill"><input type="checkbox" name="interesse" value="Calcas e saias"><span>Calças e saias</span></label>
+                <label class="pill"><input type="checkbox" name="interesse" value="Conjuntos"><span>Conjuntos</span></label>
+              </div>
+        <div class="field-error">Escolha pelo menos uma opção.</div>
+            </div>
+
+            <label class="consent" for="consent">
+              <input type="checkbox" id="consent" name="consent" required>
+              <span>Aceito receber novidades e ofertas via WhatsApp da DK Fashion.</span>
+      </label>
+
+      <div class="submit-row">
+              <button type="submit" class="btn submit-btn" id="submitBtn">Garantir minha vaga</button>
+            </div>
+
+            <div class="form-note">Vagas limitadas · seus dados não serão compartilhados</div>
+    </form>
+
+    <div class="success" id="successBox">
+      <span class="success-mark">✓</span>
+      <h3>Pronta(o)! Você está na lista VIP.</h3>
+            <p>Agora entre no nosso grupo do WhatsApp para receber peças antecipadas e descontos exclusivos antes do lançamento (17/07).</p>
+            <a href="https://chat.whatsapp.com/JYXHe63phETKHBTXyGIuiR?mode=gi_t" target="_blank" rel="noopener" class="btn wa-btn">Entrar no grupo VIP →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>DK Fashion · Lançamento 17/07</p>
+      </footer>
+
+      <!-- hidden iframe target so the Google Forms submission doesn't navigate the page away -->
+      <iframe name="hiddenSubmitFrame" style="display:none"></iframe>
+
+      <!-- hidden real form that posts to Google Forms -->
+      <form id="googleForm"
+            action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSeCmriArnoA7_ltfJC80jJ5q5yz3cnV4UzvGyGvWaEJQinHuw/formResponse"
+            method="POST"
+            target="hiddenSubmitFrame"
+            style="display:none">
+        <input type="text" name="entry.498574385" id="g-nome">
+        <input type="text" name="entry.1951800574" id="g-whats">
+        <input type="text" name="entry.1771783425" id="g-idade">
+        <input type="text" name="entry.1904747623" id="g-interesse1">
+        <input type="text" name="entry.1904747623" id="g-interesse2">
+        <input type="text" name="entry.1904747623" id="g-interesse3">
+        <input type="text" name="entry.1904747623" id="g-interesse4">
+        <input type="text" name="entry.1271109997" id="g-consent">
+      </form>
+
+      <script>
+        // ---- Countdown to 17 July (next occurrence) ----
+        function nextLaunchDate(){
+    const now = new Date();
+    let year = now.getFullYear();
+    let target = new Date(year, 6, 17, 0, 0, 0); // month is 0-indexed: 6 = July
+    if (target < now) target = new Date(year + 1, 6, 17, 0, 0, 0);
+    return target;
+    }
+  const launch = nextLaunchDate();
+  function updateCountdown(){
+        const now = new Date();
+    let diff = Math.max(0, launch - now);
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-min').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-sec').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ---- Form handling ----
+  const form = document.getElementById('vipForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const signupInner = document.getElementById('signupInner');
+  const successBox = document.getElementById('successBox');
+
+  function showError(fieldId, show){
+        const el = document.getElementById(fieldId);
+    el.classList.toggle('has-error', show);
+  }
+
+  function validate(){
+        let ok = true;
+
+    const nome = document.getElementById('nome').value.trim();
+    showError('field-nome', nome.length < 2);
+    if (nome.length < 2) ok = false;
+
+    const whats = document.getElementById('whats').value.trim();
+    const digits = whats.replace(/\D/g,'');
+          showError('field-whats', digits.length < 10);
+    if (digits.length < 10) ok = false;
+
+    const idade = form.querySelector('input[name="idade"]:checked');
+    showError('field-idade', !idade);
+    if (!idade) ok = false;
+
+    const interesses = [...form.querySelectorAll('input[name="interesse"]:checked')];
+    showError('field-interesse', interesses.length === 0);
+    if (interesses.length === 0) ok = false;
+
+    return ok;
+}
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!validate()) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando...';
+
+    const nome = document.getElementById('nome').value.trim();
+    const whats = document.getElementById('whats').value.trim();
+    const idade = form.querySelector('input[name="idade"]:checked').value;
+    const interesses = [...form.querySelectorAll('input[name="interesse"]:checked')].map(i => i.value);
+    const consent = document.getElementById('consent').checked;
+
+    document.getElementById('g-nome').value = nome;
+    document.getElementById('g-whats').value = whats;
+    document.getElementById('g-idade').value = idade;
+    document.getElementById('g-interesse1').value = interesses[0] || '';
+    document.getElementById('g-interesse2').value = interesses[1] || '';
+    document.getElementById('g-interesse3').value = interesses[2] || '';
+    document.getElementById('g-interesse4').value = interesses[3] || '';
+    document.getElementById('g-consent').value = consent ? 'Aceito receber novidades e ofertas via WhatsApp' : '';
+
+    document.getElementById('googleForm').submit();
+
+    // Google Forms doesn't send CORS headers we can read, so we optimistically
+    // show success shortly after submitting to the hidden iframe.
+    setTimeout(function(){
+      signupInner.classList.add('is-success');
+      successBox.classList.add('is-visible');
+      successBox.scrollIntoView({behavior:'smooth', block:'center'});
+}, 900);
+});
+</script>
+
+</body>
+</html>
